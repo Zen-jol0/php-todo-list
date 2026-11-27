@@ -11,26 +11,22 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $stmt->execute([$title]);
         }
     }
-    
     // Удаление задачи
     if (isset($_POST['delete_task'])) {
         $id = (int)$_POST['delete_task'];
         $stmt = $pdo->prepare("DELETE FROM tasks WHERE id = ?");
         $stmt->execute([$id]);
     }
-
     // Смена статуса
     if (isset($_POST['toggle_task'])) {
         $id = (int)$_POST['toggle_task'];
         $stmt = $pdo->prepare("UPDATE tasks SET is_completed = NOT is_completed WHERE id = ?");
         $stmt->execute([$id]);
     }
-
     // Редирект, чтобы при обновлении страницы форма не сабмитилась снова
     header("Location: index.php");
     exit;
 }
-
 // Получаем все задачи
 $tasks = $pdo->query("SELECT * FROM tasks ORDER BY created_at DESC")->fetchAll();
 ?>
