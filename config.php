@@ -2,8 +2,8 @@
 $host = '127.0.0.1';
 $port = 3306;
 $db   = 'todo_db';
-$user = 'root'; // поменяй, если у тебя другой
-$pass = '';     // поменяй, если у тебя есть пароль
+$user = 'root'; 
+$pass = '';    
 $charset = 'utf8mb4';
 
 $dsn = "mysql:host=$host;port=$port;dbname=$db;charset=$charset";
